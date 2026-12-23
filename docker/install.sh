@@ -22,7 +22,11 @@ rm -rf ~/carma-carla-integration/build ~/carma-carla-integration/install ~/carma
 
 # Install System Dependencies
 echo "Installing system dependencies..."
-sudo apt-get update && sudo apt-get install -y --no-install-recommends --no-upgrade \
+# An unreachable third-party repo (e.g. the AutonomouStuff repo from carma-base, now 403)
+# makes apt-get update fail. Only warn on that: the install below runs as its own command,
+# so set -e still fails the build if a required package can't be installed.
+sudo apt-get update || echo "WARNING: apt-get update reported errors; continuing with the package lists it fetched"
+sudo apt-get install -y --no-install-recommends --no-upgrade \
     python3-pip \
     python3-distutils \
     libgps-dev \
@@ -33,8 +37,8 @@ sudo apt-get update && sudo apt-get install -y --no-install-recommends --no-upgr
     ros-humble-rqt \
     ros-humble-rviz2 \
     ros-humble-tf-transformations \
-    wget git && \
-    sudo rm -rf /var/lib/apt/lists/*
+    wget git
+sudo rm -rf /var/lib/apt/lists/*
 
 # Upgrade pip and install Python dependencies
 # python3 -m pip install --upgrade pip

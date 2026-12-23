@@ -1,5 +1,5 @@
 {
-  "type": "vehicle.mini.cooper",
+  "type": "vehicle.lincoln.mkz",
   "sensors": [
     {
       "type": "sensor.camera.rgb",
